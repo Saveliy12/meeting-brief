@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разбор встречи</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path d="M3 8h7c6 0 6 16 12 16h7M3 16h6m14 0h6M3 24h7c6 0 6-16 12-16h7" stroke-width="3"/>
+      </svg>Разбор встречи
+    </div>
+    <button id="theme" aria-label="Сменить тему">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        <path class="sun" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/>
+      </svg>
+    </button>
+    <button id="reset" hidden aria-label="Новая встреча">＋<span>Новая встреча</span></button>
+  </header>
+  <main>
+    <form novalidate>
+      <div class="headline">
+        <h1>О чём договорились<span>?</span></h1>
+        <svg viewBox="0 0 170 62" aria-hidden="true">
+          <g stroke-width="2.5">
+            <path d="M5 10h32 C85 10 76 52 128 52h36 M5 52h32 C85 52 76 10 128 10h36"/>
+            <path stroke-dasharray="2 6" d="M5 31h159"/>
+          </g>
+          <g fill="currentColor"><circle cx="5" cy="10" r="4"/><circle cx="164" cy="52" r="4"/></g>
+          <g fill="var(--bg)"><circle cx="5" cy="52" r="4"/><circle cx="164" cy="10" r="4"/></g>
+        </svg>
+      </div>
+      <p class="lead">Получите резюме и задачи. Нажмите на задачу, чтобы сверить её с цитатой.</p>
+      <div class="row"><label for="text">Расшифровка</label><span id="counter"></span></div>
+      <div class="editor">
+        <textarea id="text" aria-describedby="counter error" placeholder="Вставьте текст встречи…" autocomplete="off"></textarea>
+        <button type="button" id="example">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M10 13h5m-5 4h3"/></svg>
+          Вставить пример
+        </button>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="row actions">
+        <p>Текст получит внешний ИИ-сервис. Уберите конфиденциальные данные.</p>
+        <button id="submit"><span aria-live="polite">Разобрать встречу</span><kbd>Ctrl ↵</kbd></button>
+      </div>
+    </form>
+    <section id="result" hidden>
+      <div class="row intro">
+        <h1 tabindex="-1">Итоги встречи</h1>
+        <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM5 16H3V3h11v2"/></svg>Скопировать итог</button>
+      </div>
+      <textarea id="manual" hidden readonly aria-label="Скопируйте итог вручную"></textarea>
+      <div class="grid">
+        <section class="panel source">
+          <h2>Расшифровка</h2>
+          <div id="transcript" tabindex="0" aria-label="Текст встречи"></div>
+        </section>
+        <section class="panel output">
+          <h2>Резюме встречи</h2>
+          <div id="summary"></div>
+          <h2>Задачи <span id="total"></span></h2>
+          <div id="tasks"></div>
+          <p id="hint" hidden>Выберите задачу, чтобы увидеть исходную реплику.</p>
+        </section>
+        <svg id="wire" aria-hidden="true"><path/><circle r="4"/><circle r="4"/></svg>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status"></div>
+</body>
+</html>

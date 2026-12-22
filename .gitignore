@@ -1,0 +1,31 @@
+# Секреты и локальное окружение
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Сборка и артефакты тестов
+/bin/
+/server
+*.test
+coverage.out
+coverage.html
+
+# Локальные и редакторские файлы
+/tmp/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Локальные настройки, исходное задание и рабочие материалы
+/.aws/
+/.agents/
+/.codex/
+/design/
+/docs/TASK.md
+/docs/TASKS.md
+/docs/PLAN.md
+/docs/SPEC.md
+/docs/DESIGN.md

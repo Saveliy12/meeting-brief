@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!go.mod
+!cmd/
+!cmd/server/
+!cmd/server/*.go
+!internal/
+!internal/*/
+!internal/**/*.go
+!web/
+!web/*.go
+!web/*.html
+!web/*.css
+!web/*.js
+**/*_test.go
