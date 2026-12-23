@@ -120,3 +120,4 @@ blockquote {display:none}
   #result,blockquote {animation:appear .2s ease-out}
   @keyframes appear {from {opacity:0;transform:translateY(4px)}}
 }
+#back {color:var(--a);margin:-10px 0 14px -14px}

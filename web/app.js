@@ -104,6 +104,7 @@ form.onsubmit = async event => {
     submit.focus()
     return
   }
+  history.pushState({view: 'result'}, '')
   form.hidden = true
   $('#result').hidden = $('#reset').hidden = false
   clipboardText = renderResult(source, data)
@@ -111,15 +112,23 @@ form.onsubmit = async event => {
   window.scrollTo(0, 0)
 }
 
+$('#back').onclick = () => history.back()
 $('#reset').onclick = () => {
+  text.value = ''
+  history.back()
+}
+
+// Keep the transcript in the form, never in browser history.
+window.addEventListener('popstate', () => {
+  if (!form.hidden) return
   clearResult()
-  clipboardText = text.value = $('#manual').value = $('#status').textContent = ''
+  clipboardText = $('#manual').value = $('#status').textContent = ''
   $('#manual').hidden = $('#result').hidden = $('#reset').hidden = true
   form.hidden = false
   updateInput()
   text.focus({preventScroll:true})
   window.scrollTo(0, 0)
-}
+})
 
 $('#copy').onclick = async () => {
   clearTimeout(timer)
